@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 230px;
+      padding: 14px 16px 16px;
+      background: #18181b;
+      color: #efeff1;
+      font-family: Inter, "Helvetica Neue", sans-serif;
+      font-size: 13px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #bf94ff;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+    }
+
+    /* Toggle switch */
+    .switch { position: relative; width: 42px; height: 22px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .knob {
+      position: absolute;
+      inset: 0;
+      background: #3a3a47;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .knob::before {
+      content: '';
+      position: absolute;
+      width: 16px; height: 16px;
+      left: 3px; top: 3px;
+      background: #efeff1;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+    input:checked + .knob { background: #772ce8; }
+    input:checked + .knob::before { transform: translateX(20px); }
+
+    /* Status line */
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #2a2a35;
+      color: #adadb8;
+      font-size: 11px;
+    }
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #3a3a47;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .dot.active { background: #00c36d; }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 10px;
+      color: #6b6b80;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>TTV Chat Translator</h1>
+  </header>
+
+  <div class="row">
+    <span>Auto-translate chat</span>
+    <label class="switch">
+      <input type="checkbox" id="toggle">
+      <span class="knob"></span>
+    </label>
+  </div>
+
+  <div class="status">
+    <span class="dot" id="dot"></span>
+    <span id="status-text">Loading…</span>
+  </div>
+
+  <p class="hint">
+    Translates non-English messages to English.<br>
+    Twitch, 7TV &amp; BTTV emotes are preserved.
+  </p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

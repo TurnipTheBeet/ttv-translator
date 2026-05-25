@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "TTV Chat Translator",
+  "version": "1.0.0",
+  "description": "Auto-translate Twitch chat to English. Preserves Twitch, 7TV, and BTTV emotes.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://translate.googleapis.com/*",
+    "https://7tv.io/*",
+    "https://api.betterttv.net/*",
+    "https://*.twitch.tv/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.twitch.tv/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

@@ -1,0 +1,26 @@
+/* Translation line appended after chat message content */
+.ttv-tr {
+  display: block;
+  color: #adadb8;
+  font-size: 0.84em;
+  font-style: italic;
+  padding-left: 2px;
+  margin-top: 1px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* Language source badge (e.g. "JA", "RU", "PT") */
+.ttv-badge {
+  display: inline-block;
+  background: #772ce8;
+  color: #fff;
+  font-size: 0.72em;
+  font-style: normal;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 3px;
+  margin-right: 3px;
+  vertical-align: middle;
+  letter-spacing: 0.03em;
+}
